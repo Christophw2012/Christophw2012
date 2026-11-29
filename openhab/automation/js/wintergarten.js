@@ -79,12 +79,14 @@ function firstAdvent(year) {
 function isChristmasSeason(nowZ) {
     const today = nowZ.toLocalDate();
     const thisYear = nowZ.year();
-    const seasonStartThisYear = firstAdvent(thisYear);
-    const seasonEndThisYear = LocalDate.of(thisYear + 1, 1, 6);
-    if (!today.isBefore(seasonStartThisYear) && !today.isAfter(seasonEndThisYear)) return true;
-    const seasonStartLastYear = firstAdvent(thisYear - 1);
-    const seasonEndLastYear = LocalDate.of(thisYear, 1, 6);
-    return !today.isBefore(seasonStartLastYear) && !today.isAfter(seasonEndLastYear);
+    // Im Januar endet die laufende Saison am 06.01. dieses Jahres;
+    // sonst am 06.01. des Folgejahres (Start: 1. Advent).
+    const inJanuary = today.getMonthValue() === 1;
+    const seasonStart = firstAdvent(inJanuary ? thisYear - 1 : thisYear);
+    const seasonEnd = inJanuary
+        ? LocalDate.of(thisYear, 1, 6)
+        : LocalDate.of(thisYear + 1, 1, 6);
+    return !today.isBefore(seasonStart) && !today.isAfter(seasonEnd);
 }
 
 /** Klarer Override: WG_Weihnachten ON und Saison aktiv */
