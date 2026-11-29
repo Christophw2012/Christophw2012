@@ -1,0 +1,168 @@
+Group gAllgUG
+Group gLicht
+Group gSchalter
+Group gWohnzimmer
+Group gAZ
+Group gHeizung
+Group gKeller
+Group gOG
+Group gEG
+Group gUG
+Group gGarten
+Group gWintergarten
+Group Anwesenheit
+Group gAdmin (gAll)
+Switch ug_buero_sw_plotter "Büro Plotter" <energy> (gKeller,gSchalter,gUG)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218021:outlet"}
+Number ug_buero_sw_plotter_energy "Büro Plotter Energie" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218021:power"}
+Switch ug_buero_sw_server "Büro Server" <energy> (gKeller,gSchalter,gUG)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218029:outlet"}
+Number ug_buero_sw_server_energy "Büro Server Energie" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218029:power"}
+Switch eg_wz_sw_stereo "Wohnzimmer Stereoanlage" <receiver> (gWohnzimmer,gSchalter,gEG)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610388873:outlet"}
+Number eg_wz_sw_stereo_energy "Wohnzimmer Stereo Energie" <energy> (gWohnzimmer,gEG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610388873:power"}
+Switch ug_buero_sw_luefter "Büro Heizung Lüfter" <energy> (gKeller,gUG,gSchalter)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610388866:outlet"}
+Switch ug_buero_sw_luftentfeucht "Büro Luftentfeuchter" <energy> (gKeller,gUG,gSchalter)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218030:outlet"}
+// Number ug_buero_sw_luftentfeucht_power "Büro Luftentfeuchter Energy" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:116300050897:power"}
+Number Fritz_Luftentfeuchter_Elektrische_Leistung "Luftentfeuchter Elektrische Leistung [%.1f W]" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610218030:power"}
+Switch Buro_Fussbodenheizung_Steckdose "Büro Fußbodenheizung" <heating> (gKeller,gSchalter,gUG)["Switchable"]{channel="avmfritz:FRITZ_DECT_200:192_168_178_1:116300050897:outlet"}
+Number Buro_Fussbodenheizung_Elektrische_Leistung "Büro Fußbodenheizung Leistung [%.1f W]" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:116300050897:power"}
+
+//Number ug_buero_sw_luftbef_energy "Büro Luftbefeuchter Energie" <energy> (gKeller,gUG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610388866:power"}
+Dimmer eg_wz_vol_chromechast "Chromecast Volume" <soundvolume> (gWohnzimmer)["Switchable"]{channel="chromecast:chromecast:d51fe874d312df4cf28597e4c2db6b39:volume"}
+Player eg_wz_play_chromecast "Chromecast Player" <mediacontrol> (gWohnzimmer){channel="chromecast:chromecast:d51fe874d312df4cf28597e4c2db6b39:control"}
+Switch eg_wz_idling_chromecast "Chromecast idling" (gWohnzimmer){channel="chromecast:chromecast:d51fe874d312df4cf28597e4c2db6b39:idling"}
+Switch eg_wz_sw_marantz "Marantz Schalter" <receiver> (gWohnzimmer){channel="denonmarantz:avr:d232eaf4:general#power"}
+//Dimmer eg_wz_vol_marantz "Marantz Volume" <soundvolume> (gWohnzimmer){channel="denonmarantz:avr:d232eaf4:mainZone#volume"}
+//Number eg_wz_voldb_marantz "Marantz Volume DB" <soundvolume> (gWohnzimmer){channel="denonmarantz:avr:d232eaf4:mainZone#volumeDB"}
+String eg_wz_command_marantz {channel="denonmarantz:avr:d232eaf4:general#command"}
+String eg_wz_source_marantz "Marantz Source" <mediacontrol> (gWohnzimmer){channel="denonmarantz:avr:d232eaf4:mainZone#input"}
+Number eg_buero_reg_heiz1 "Büro Raumtemperatur gemessen [%.1f °C]" <temperature> (gHeizung,gKeller,gUG){channel="avmfritz:Comet_DECT:192_168_178_1:109710153576:temperature"}
+Number eg_buero_set_heiz1 "Büro Raumtemperatur einstellbar [%.1f °C]" <heating> (gHeizung,gKeller,gUG){channel="avmfritz:Comet_DECT:192_168_178_1:109710153576:set_temp"}
+Number eg_wohnz_reg_heiz1 "Wohnz. 1 Raumtemperatur gemessen [%.1f °C]" <temperature> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:Comet_DECT:192_168_178_1:109710183056:temperature"}
+Number eg_wohnz_set_heiz1 "Wohnz. 1 Raumtemperatur einstellbar [%.1f °C]" <heating> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:Comet_DECT:192_168_178_1:109710183056:set_temp"}
+Number eg_wohnz_reg_heiz2 "Wohnz. 2 Raumtemperatur gemessen [%.1f °C]" <temperature> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:Comet_DECT:192_168_178_1:109710184080:temperature"}
+Number eg_wohnz_set_heiz2 "Wohnz. 2 Raumtemperatur einstellbar [%.1f °C]" <heating> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:Comet_DECT:192_168_178_1:109710184080:set_temp"}
+Number eg_wohnz_reg_heizall "Wohnz. all Raumtemperatur gemessen [%.1f °C]" <temperature> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:FRITZ_GROUP_HEATING:192_168_178_1:grp9B677F_3C6252835:actual_temp"}
+Number eg_wohnz_set_heizall "Wohnz. all Raumtemperatur einstellbar [%.1f °C]" <heating> (gHeizung,gWohnzimmer,gEG){channel="avmfritz:FRITZ_GROUP_HEATING:192_168_178_1:grp9B677F_3C6252835:set_temp"}
+Number eg_az_reg_heizall "Arbeitsz. all Raumtemperatur gemessen [%.1f °C]" <temperature> (gHeizung,gAZ,gEG){channel="avmfritz:FRITZ_GROUP_HEATING:192_168_178_1:grp9B677F_3C6252A57:actual_temp"}
+Number eg_az_set_heizall "Arbeitsz. all Raumtemperatur einstellbar [%.1f °C]" <heating> (gHeizung,gAZ,gEG){channel="avmfritz:FRITZ_GROUP_HEATING:192_168_178_1:grp9B677F_3C6252A57:set_temp"}
+Switch eg_kueche_spuel_schalter "Küche Spülmaschine" <energy> (gSchalter,gEG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610387192:outlet"}
+Number eg_kueche_spuel_energy "Küche Spülmaschine Energie" <energy> (gSchalter,gEG){channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610387192:power"}
+//Switch zbook "Zbook Computer" { channel="network:pingdevice:192_168_178_49:online"}
+/* Virtueller Schalter für Sonnenuntergang */
+//Switch Sunset_Event "Sunset"  (Admin) {astro="planet=sun, type=set, property=end, offset=15"}
+//offset = Verzögerung nach Sonnenuntergang z.B. -10 oder 10 für 10 Min. vor oder nach Sonnenuntergang
+Switch eg_dose_wintergarten "Steckdose Wintergarten" <energy> (gSchalter,gEG,gWintergarten) {channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610387193:outlet" }
+Switch    WG_PresenceEnabled    "Präsenz-Erkennung (Wintergarten)"    <switch>    (gSchalter,gEG,gWintergarten)
+Switch og_dose_stufe "Steckdose Stufe oben" <energy> (gSchalter,gOG) {channel="avmfritz:FRITZ_DECT_200:192_168_178_1:087610202586:outlet" }
+//
+Switch ga_garten_teichpumpe "Steckdose Teichpumpe" <energy> (gSchalter,gGarten){channel="avmfritz:FRITZ_DECT_210:192_168_178_1:116570147358:outlet"}
+Number ga_garten_teichpumpe_power "Steckdose Teichpumpe Energie"<energy> (gSchalter,gGarten) {channel="avmfritz:FRITZ_DECT_210:192_168_178_1:116570147358:power"}
+//
+Number   Temperature   "Temperature [%.2f °C]"   {weather="locationId=home, type=temperature, property=current"}
+Number   Humidity      "Humidity [%d %%]"        {weather="locationId=home, type=atmosphere, property=humidity"}
+Number   Pressure    	  "Pressure [%.2f mb]"    {weather="locationId=home, type=atmosphere, property=pressure"}
+//
+DateTime Sonnenaufgang_LA  "Sonnenaufgang [%1$tH:%1$tM]" <sun> (Astro) {channel="astro:sun:Landshut:rise#end"}
+DateTime Sonnenuntergang_LA "Sonneuntergang [%1$tH:%1$tM]" <sun> (Astro) {channel="astro:sun:Landshut:set#start"}
+DateTime astro_sun_local_civilDawn_start "Sonneuntergang [%1$tH:%1$tM]" <sun> (Astro) {channel="astro:sun:Landshut:civilDawn#start"}
+DateTime Sonnenaufgang_Stufe_LA  "Sonnenaufgang [%1$tH:%1$tM]" <sun> (Astro) {channel="astro:sun:Stufe:rise#end"}
+
+//Switch  HandyOnline      "Handy"  <symbol>   (gruppe)  {channel="tr064:subdeviceLan:xxx:lan:macOnline_xx_xxxx_xxxx_xxxx_xxxx_xxxx" }
+
+Switch vAlleAusserHaus "Alle außer Haus" <parents_2_2> (gAdmin)
+Switch vChristophAusserHaus "Christoph außer Haus" <man_2> (gAdmin)
+Switch vBrigitteAusserHaus "Brigitte außer Haus" <girl_2> (gAdmin)
+Switch sonoff_drucker		  "Sonoff Schalter Drucker" 	       (gKeller,gSchalter,gUG) {channel="mqtt:topic:95e51a90df:9216bdfdbe:sonoff_drucker" }
+Switch Sonoff_S20_Pumpe 		  "Sonoff Schalter Pumpe" 	       (gKeller,gSchalter,gUG) {channel="mqtt:topic:95e51a90df:779ea23d88:pumpe" }
+Switch ug_Zbook_17_g6_Wlan 		  "Notebook Zbook Wlan" 	       (gKeller,gSchalter,gUG) {channel="network:pingdevice:192_168_178_104:online" }
+Switch ug_Zbook_17_G6		  "Notebook Zbook" 	       (gKeller,gSchalter,gUG) { channel="network:pingdevice:192_168_178_81:online" }
+
+String WiimPlayerStatus "Wiim-Player Status [%s]" { channel="http:url:wiimplayer:playbackStatus" }
+String WiimPlayerVendor "Wiim-Player Vendor [%s]" { channel="http:url:wiimplayer:playbackVendor" }
+
+Switch TestTrigger "Test Trigger"
+
+Switch HeatingSeasonActive "Heizsaison Aktiv"
+
+// OpenWeatherMap OneCall API Items
+Group gWeather "Wetter"
+
+String OneCallAPIweatherandforecast_StationName "Auloh"
+
+// [duplikat-fix] existiert bereits als Managed Item (UI): Number:Temperature OneCallAPIweatherandforecast_Current_Temperature "Aktuelle Temperatur [%.1f °C]" (gWeather) {channel="openweathermap:onecall:api:local:current#temperature"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): Number:Temperature OneCallAPIweatherandforecast_Current_Apparenttemperature "Gefühlte Temperatur [%.1f °C]" (gWeather) {channel="openweathermap:onecall:api:local:current#apparent-temperature"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): Number:Dimensionless OneCallAPIweatherandforecast_Current_Humidity "Luftfeuchtigkeit [%d %%]" (gWeather) {channel="openweathermap:onecall:api:local:current#humidity"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): String OneCallAPIweatherandforecast_Current_Condition "Wetterlage" (gWeather) {channel="openweathermap:onecall:api:local:current#condition"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): String OneCallAPIweatherandforecast_Current_Iconid "Wetter Icon ID" (gWeather) {channel="openweathermap:onecall:api:local:forecastToday#icon-id"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): Number:Speed OneCallAPIweatherandforecast_Current_Windspeed "Windgeschwindigkeit [%.1f m/s]" (gWeather) {channel="openweathermap:onecall:api:local:current#wind-speed"}
+Number:Angle OneCallAPIweatherandforecast_Current_Winddirection "Windrichtung [%d°]" (gWeather) {channel="openweathermap:onecall:api:local:current#wind-direction"}
+Number:Pressure OneCallAPIweatherandforecast_Current_Pressure "Luftdruck [%.0f hPa]" (gWeather) {channel="openweathermap:onecall:api:local:current#pressure"}
+// Regenmenge der letzten Stunde laut Wetter-API. Dient als zweite, unabhaengige Quelle
+// fuer die Regenerkennung des Rolladen West (der Zigbee-Naessesensor erkennt leichten Regen unzuverlaessig).
+// WICHTIG: bewusst Number statt Number:Speed - bei Number:Speed waere die Item-Einheit
+// km/h (System-Default) und mm/h-Werte wuerden umgerechnet (2.5 mm/h -> 0.0025), was die
+// Schwelle in der Rule unerreichbar macht. Als Number kommt der Rohwert in mm/h an.
+Number OneCallAPIweatherandforecast_Current_Rain "Regen letzte Stunde (API) [%.1f mm/h]" (gWeather) {channel="openweathermap:onecall:api:local:current#rain"}
+// Numerische Wettercode-ID (z.B. 5xx = Regen, 3xx = Niesel, 2xx = Gewitter) - sprachunabhaengig
+// und robuster als der Wetterlage-Text. Dient der Regenerkennung des Rolladen West als
+// zusaetzliche, von der Textauswertung unabhaengige Pruefung.
+String OneCallAPIweatherandforecast_Current_ConditionId "Wetterlage-ID" (gWeather) {channel="openweathermap:onecall:api:local:current#condition-id"}
+
+// Zweite, unabhaengige Regenquelle: klassische Wetter-API (weather-and-forecast "local"),
+// braucht kein One-Call-Abo. Dient als Fallback, falls die OneCall-API nicht liefert,
+// und als zusaetzliche Regenmeldung fuer die Regenerkennung des Rolladen West.
+// Temperatur dient der Rule als Lebenszeichen (wird bei jedem Poll aktualisiert, Regen nur bei Regen).
+// Ebenfalls bewusst Number statt Number:Speed (siehe Hinweis oben).
+Number WeatherAndForecast_Local_Current_Rain "Regen letzte Stunde (API 2) [%.1f mm/h]" (gWeather) {channel="openweathermap:weather-and-forecast:api:local:current#rain"}
+Number:Temperature WeatherAndForecast_Local_Current_Temperature "Temperatur (API 2) [%.1f °C]" (gWeather) {channel="openweathermap:weather-and-forecast:api:local:current#temperature"}
+String WeatherAndForecast_Local_Current_Condition "Wetterlage (API 2)" (gWeather) {channel="openweathermap:weather-and-forecast:api:local:current#condition"}
+String WeatherAndForecast_Local_Current_ConditionId "Wetterlage-ID (API 2)" (gWeather) {channel="openweathermap:weather-and-forecast:api:local:current#condition-id"}
+
+// ForecastToday Items
+DateTime OneCallAPIweatherandforecast_ForecastToday_Sunrise "Sonnenaufgang Heute [%1$tH:%1$tM]" (gWeather) {channel="openweathermap:onecall:api:local:current#sunrise"}
+DateTime OneCallAPIweatherandforecast_ForecastToday_Sunset "Sonnenuntergang Heute [%1$tH:%1$tM]" (gWeather) {channel="openweathermap:onecall:api:local:current#sunset"}
+Number:Temperature OneCallAPIweatherandforecast_ForecastToday_Maxtemperature "Höchsttemperatur Heute [%.1f °C]" (gWeather) {channel="openweathermap:onecall:api:local:forecastToday#max-temperature"}
+// [duplikat-fix] existiert bereits als Managed Item (UI): Number:Temperature OneCallAPIweatherandforecast_ForecastToday_Mintemperature "Tiefsttemperatur Heute [%.1f °C]" (gWeather) {channel="openweathermap:onecall:api:local:forecastToday#min-temperature"}
+String OneCallAPIweatherandforecast_ForecastToday_Condition "Vorhersage Wetterlage Heute" (gWeather) {channel="openweathermap:onecall:api:local:forecastToday#condition"}
+String OneCallAPIweatherandforecast_ForecastToday_Iconid "Vorhersage Icon ID Heute" (gWeather) {channel="openweathermap:onecall:api:local:forecastToday#icon-id"}
+
+Number:Temperature Weather_TemperatureMax    "Tageshöchsttemperatur [%.1f °C]"    {channel="openweathermap:onecall:api:local:forecastToday#max-temperature"}
+Number Gemusekeller_Taupunkt_Schwelle_Gruen "Gemüsekeller Taupunkt-Schwelle Grün [%.1f K]" (gKeller,gAdmin)
+Number Gemusekeller_Taupunkt_Schwelle_Rot "Gemüsekeller Taupunkt-Schwelle Rot [%.1f K]" (gKeller,gAdmin)
+DateTime Gemusekeller_Sensor_LastUpdate "Gemüsekeller letzte Aktualisierung [%1$td.%1$tm.%1$tY %1$tH:%1$tM]" (gKeller,gAdmin)
+
+// Gemüsekeller Lüftung: Konfiguration (wird von gemusekeller_lueftung.js beim Start initialisiert)
+Number Gemusekeller_Frostgrenze "Gemüsekeller Frostgrenze [%.1f °C]" (gKeller,gAdmin)
+Number Gemusekeller_Feuchte_Min "Gemüsekeller Kellerfeuchte Minimum [%.0f %%]" (gKeller,gAdmin)
+Number Gemusekeller_AH_Schwelle_Ein "Gemüsekeller Feuchte-Differenz EIN [%.1f g/m³]" (gKeller,gAdmin)
+Number Gemusekeller_AH_Schwelle_Aus "Gemüsekeller Feuchte-Differenz AUS [%.1f g/m³]" (gKeller,gAdmin)
+
+// Gemüsekeller Lüftung: Ergebnisse der Regel (nur lesend, vom Skript geschrieben)
+String Gemusekeller_Ampel "Gemüsekeller Lüftungsampel [%s]" (gKeller)
+String Gemusekeller_Empfehlung "Gemüsekeller Empfehlung [%s]" (gKeller)
+String Gemusekeller_Begruendung "Gemüsekeller Begründung [%s]" (gKeller)
+Number Gemusekeller_Taupunkt_Innen "Gemüsekeller Taupunkt innen [%.1f °C]" (gKeller)
+Number Gemusekeller_Taupunkt_Aussen "Gemüsekeller Taupunkt außen [%.1f °C]" (gKeller)
+Number Gemusekeller_Taupunkt_Differenz "Gemüsekeller Taupunkt-Differenz außen-innen [%.1f K]" (gKeller)
+Number Gemusekeller_AbsFeuchte_Innen "Gemüsekeller absolute Feuchte innen [%.1f g/m³]" (gKeller)
+Number Gemusekeller_AbsFeuchte_Aussen "Gemüsekeller absolute Feuchte außen [%.1f g/m³]" (gKeller)
+Number Gemusekeller_AbsFeuchte_Differenz "Gemüsekeller Feuchte-Differenz innen-außen [%.1f g/m³]" (gKeller)
+Number Gemusekeller_AH_Schwelle_Aktiv "Gemüsekeller aktive Feuchte-Schwelle [%.1f g/m³]" (gKeller)
+Number Gemusekeller_Aussentemperatur_Effektiv "Gemüsekeller Außentemperatur (bewertet) [%.1f °C]" (gKeller)
+Number Gemusekeller_Aussenfeuchte_Effektiv "Gemüsekeller Außenfeuchte (bewertet) [%.0f %%]" (gKeller)
+Switch Bad_Heizungsautomatik "Fußbodenheizungs-Automatik" (gSchalter,gOG,Bad) ["Switchable"]
+
+Switch Bad_Heizung_Urlaub "Urlaubs-Modus Bad Wandflächen-Heizung" (gSchalter,gOG,Bad)
+
+Switch    WG_Auto    "Wintergarten Automatik"    (gSchalter,gEG,gWintergarten)
+Switch    WG_ManualOverride    "Wintergarten Manuell aktiv"    (gSchalter,gEG,gWintergarten)    {expire="2h,command=OFF"}
+Switch    WG_Party    "Wintergarten Partymodus"    (gSchalter,gEG,gWintergarten)    {expire="6h,command=OFF"}
+Switch    WG_Away    "Wintergarten Abwesend/Urlaub"    (gSchalter,gEG,gWintergarten)
+// Weihnachtsmodus: Override in wintergarten.js (1. Advent–06.01.)
+// Bei WG_Weihnachten ON + Saison: Präsenz unterdrückt, WG_Weihnachtslicht nach Sunrise/Sunset
+// WG_Weihnachtslicht: Channel/Aktor lokal binden (z.B. FRITZ-DECT / Sonoff / Proxy auf eg_dose_wintergarten)
+Switch    WG_Weihnachten       "Weihnachtsbeleuchtung Automatik"    <christmas_tree>    (gSchalter,gEG,gWintergarten)
+Switch    WG_Weihnachtslicht   "Weihnachtsbeleuchtung"              <light>             (gSchalter,gEG,gWintergarten,gLicht)["Switchable"]
+
+Number:Illuminance    WG_LuxInside         "Lux innen [%.0f lx]"             	{channel="deconz:lightsensor:05bad9f49a:54ef441001724ca6010400:lightlux"}
+Number:Dimensionless  WG_LuxSensor_Battery "Wintergarten Lichtsensor Batterie [%.0f %%]" {channel="deconz:lightsensor:05bad9f49a:54ef441001724ca6010400:battery_level"}
+DateTime              WG_LuxSensor_LastSeen "Wintergarten Lichtsensor zuletzt gesehen [%1$tH:%1$tM]" {channel="deconz:lightsensor:05bad9f49a:54ef441001724ca6010400:last_seen"}
