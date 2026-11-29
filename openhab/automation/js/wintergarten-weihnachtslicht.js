@@ -5,11 +5,11 @@
  * Benötigt: JavaScript Scripting Add-on (openhab-js)
  *
  * Logik:
- * - Master-Schalter Wintergarten_ChristmasMode aktiviert die Automatik
+ * - Master-Schalter WG_Weihnachten aktiviert die Automatik
  * - Aktiv nur vom 1. Advent bis einschließlich 06.01.
- * - Licht AUS zu Sonnenaufgang
- * - Licht EIN zu Sonnenuntergang
- * - Optional: vor Sonnenuntergang bereits EIN, wenn ein Dunkel-Sensor aktiv meldet
+ * - Licht AUS zu SunriseTime
+ * - Licht EIN zu SunsetTime
+ * - Optional ergänzend früher EIN, wenn WG_LuxInside unter dem Dunkel-Schwellwert liegt
  */
 
 const { rules, triggers, items, time } = require('openhab');
@@ -17,15 +17,15 @@ const LocalDate = Java.type('java.time.LocalDate');
 const DayOfWeek = Java.type('java.time.DayOfWeek');
 
 const ITEM = {
-  christmasMode: 'Wintergarten_ChristmasMode',
-  christmasLights: 'Wintergarten_ChristmasLights',
-  sunrise: 'Astro_Sun_Rise_Start',
-  sunset: 'Astro_Sun_Set_Start',
-  darkSensor: 'Vielelicht'
+  christmasMode: 'WG_Weihnachten',
+  christmasLights: 'WG_Weihnachtslicht',
+  sunrise: 'SunriseTime',
+  sunset: 'SunsetTime',
+  luxInside: 'WG_LuxInside'
 };
 
-const DARK_SENSOR_ENABLED = true;
-const DARK_SENSOR_MEANS_DARK_ON = true;
+const LUX_SENSOR_ENABLED = true;
+const LUX_DARK_THRESHOLD = 50;
 const EARLIEST_SENSOR_ON_HOUR = 14;
 
 function itemExists(itemName) {
@@ -91,11 +91,20 @@ function getDateTimeState(itemName) {
   }
 }
 
+function luxValue() {
+  const state = itemState(ITEM.luxInside);
+  if (state === null) return null;
+  // Number:Illuminance kann "42 lx" o.ae. liefern
+  const n = Number(String(state).replace(/[^\d.-]/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
 function darkSensorRequestsOn(now) {
-  if (!DARK_SENSOR_ENABLED || !itemExists(ITEM.darkSensor)) return false;
+  if (!LUX_SENSOR_ENABLED || !itemExists(ITEM.luxInside)) return false;
   if (now.hour() < EARLIEST_SENSOR_ON_HOUR) return false;
-  const sensorOn = switchOn(ITEM.darkSensor);
-  return DARK_SENSOR_MEANS_DARK_ON ? sensorOn : !sensorOn;
+  const lux = luxValue();
+  if (lux === null) return false;
+  return lux < LUX_DARK_THRESHOLD;
 }
 
 function desiredLightsOn(now, sunrise, sunset) {
@@ -162,8 +171,8 @@ function updateChristmasLights(reason) {
         lights.state +
         ' (' +
         reason +
-        ', sensor=' +
-        darkSensorRequestsOn(now) +
+        ', lux=' +
+        luxValue() +
         ')'
     );
   }
@@ -171,13 +180,13 @@ function updateChristmasLights(reason) {
 
 rules.JSRule({
   name: 'Wintergarten Weihnachtsbeleuchtung',
-  description: 'Schaltet Weihnachtsbeleuchtung vom 1. Advent bis 06.01. nach Sonnenstand',
+  description: 'Schaltet Weihnachtsbeleuchtung vom 1. Advent bis 06.01. nach SunriseTime/SunsetTime',
   triggers: [
     triggers.ItemStateChangeTrigger(ITEM.christmasMode),
     triggers.ItemStateChangeTrigger(ITEM.sunrise),
     triggers.ItemStateChangeTrigger(ITEM.sunset),
     triggers.GenericCronTrigger('0 0/5 * * * ?')
-  ].concat(itemExists(ITEM.darkSensor) ? [triggers.ItemStateChangeTrigger(ITEM.darkSensor)] : []),
+  ].concat(itemExists(ITEM.luxInside) ? [triggers.ItemStateChangeTrigger(ITEM.luxInside)] : []),
   execute: (event) => {
     const reason = event && event.eventType ? event.eventType : 'manual';
     updateChristmasLights(reason);

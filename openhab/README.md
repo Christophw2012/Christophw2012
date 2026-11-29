@@ -1,24 +1,24 @@
 # OpenHAB – Powunity / Biketraxx
 
-Zusätzlich liegt hier nun eine Wintergarten-Automatik für Weihnachtsbeleuchtung:
+Zusätzlich liegt hier die Wintergarten-/Weihnachtsautomatik an Christophs echten Items:
 
 | Datei | Ziel auf dem OpenHAB-Host |
 | --- | --- |
-| `items/wintergarten.items` | `$OPENHAB_CONF/items/` |
+| `items/meinhaus.items` | `$OPENHAB_CONF/items/` |
+| `items/astro.items` | `$OPENHAB_CONF/items/` |
 | `automation/js/wintergarten-weihnachtslicht.js` | `$OPENHAB_CONF/automation/js/` |
 
 ## Wintergarten – Weihnachtsbeleuchtung
 
-- `Wintergarten_ChristmasMode`: Master-Schalter für die Automatik
-- `Wintergarten_ChristmasLights`: zu schaltendes Licht-Item (direkt verlinken oder als Proxy nutzen)
+- `WG_Weihnachten`: Master-Schalter für die Automatik
+- `WG_Weihnachtslicht`: zu schaltendes Licht-Item (**Channel/Aktor lokal binden**)
 - aktiv vom **1. Advent** bis **einschließlich 06.01.**
-- **AUS** zu `Astro_Sun_Rise_Start`
-- **EIN** zu `Astro_Sun_Set_Start`
-- optional zusätzlich früher **EIN** über Sensor-Item `Vielelicht` (im Skript konfigurierbar)
+- **AUS** zu `SunriseTime`
+- **EIN** zu `SunsetTime`
+- optional zusätzlich früher **EIN**, wenn `WG_LuxInside` unter dem Lux-Schwellwert liegt (Default 50 lx, ab 14 Uhr)
 
-Die Regel erwartet vorhandene Astro-DateTime-Items `Astro_Sun_Rise_Start` und
-`Astro_Sun_Set_Start`. Falls deine Astro-Items anders heißen, nur die Konstanten
-oben in `automation/js/wintergarten-weihnachtslicht.js` anpassen.
+Lokal noch zu verbinden: Channel von `WG_Weihnachtslicht` auf den realen Aktor
+(z. B. FRITZ-DECT / Sonoff) oder als Proxy auf `eg_dose_wintergarten`.
 
 Konfiguration für Arm/Disarm und Auto-Arm des Powunity Bike-Trackers (Device `8710019504`).
 
