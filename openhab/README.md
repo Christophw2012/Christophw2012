@@ -1,21 +1,19 @@
 # OpenHAB – Powunity / Biketraxx
 
-Zusätzlich liegt hier die Wintergarten-/Weihnachtsautomatik an Christophs echten Items:
+Zusätzlich liegt hier die Wintergarten-Automatik (Originalregel + Weihnachts-Override):
 
 | Datei | Ziel auf dem OpenHAB-Host |
 | --- | --- |
 | `items/meinhaus.items` | `$OPENHAB_CONF/items/` |
 | `items/astro.items` | `$OPENHAB_CONF/items/` |
-| `automation/js/wintergarten-weihnachtslicht.js` | `$OPENHAB_CONF/automation/js/` |
+| `automation/js/wintergarten.js` | `$OPENHAB_CONF/automation/js/` |
 
-## Wintergarten – Weihnachtsbeleuchtung
+## Wintergarten – Weihnachtsmodus (Override)
 
-- `WG_Weihnachten`: Master-Schalter für die Automatik
-- `WG_Weihnachtslicht`: zu schaltendes Licht-Item (**Channel/Aktor lokal binden**)
-- aktiv vom **1. Advent** bis **einschließlich 06.01.**
-- **AUS** zu `SunriseTime`
-- **EIN** zu `SunsetTime`
-- optional zusätzlich früher **EIN**, wenn `WG_LuxInside` unter dem Lux-Schwellwert liegt (Default 50 lx, ab 14 Uhr)
+- `WG_Weihnachten` ON **und** Saison **1. Advent–06.01.** = Override aktiv
+- Presence (Ab-/Anwesenheit) wird im Override **unterdrückt**
+- `WG_Weihnachtslicht` folgt nur dann Sonne: **EIN** `SunsetTime`, **AUS** `SunriseTime`
+- außerhalb des Overrides läuft die bestehende Wintergarten-/Licht-Rule **unverändert**
 
 Lokal noch zu verbinden: Channel von `WG_Weihnachtslicht` auf den realen Aktor
 (z. B. FRITZ-DECT / Sonoff) oder als Proxy auf `eg_dose_wintergarten`.

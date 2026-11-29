@@ -157,7 +157,8 @@ Switch    WG_Auto    "Wintergarten Automatik"    (gSchalter,gEG,gWintergarten)
 Switch    WG_ManualOverride    "Wintergarten Manuell aktiv"    (gSchalter,gEG,gWintergarten)    {expire="2h,command=OFF"}
 Switch    WG_Party    "Wintergarten Partymodus"    (gSchalter,gEG,gWintergarten)    {expire="6h,command=OFF"}
 Switch    WG_Away    "Wintergarten Abwesend/Urlaub"    (gSchalter,gEG,gWintergarten)
-// Weihnachtsbeleuchtung: Automatik 1. Advent bis 06.01., Steuerung via wintergarten-weihnachtslicht.js
+// Weihnachtsmodus: Override in wintergarten.js (1. Advent–06.01.)
+// Bei WG_Weihnachten ON + Saison: Präsenz unterdrückt, WG_Weihnachtslicht nach Sunrise/Sunset
 // WG_Weihnachtslicht: Channel/Aktor lokal binden (z.B. FRITZ-DECT / Sonoff / Proxy auf eg_dose_wintergarten)
 Switch    WG_Weihnachten       "Weihnachtsbeleuchtung Automatik"    <christmas_tree>    (gSchalter,gEG,gWintergarten)
 Switch    WG_Weihnachtslicht   "Weihnachtsbeleuchtung"              <light>             (gSchalter,gEG,gWintergarten,gLicht)["Switchable"]
