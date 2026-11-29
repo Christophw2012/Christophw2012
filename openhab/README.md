@@ -1,5 +1,25 @@
 # OpenHAB – Powunity / Biketraxx
 
+Zusätzlich liegt hier nun eine Wintergarten-Automatik für Weihnachtsbeleuchtung:
+
+| Datei | Ziel auf dem OpenHAB-Host |
+| --- | --- |
+| `items/wintergarten.items` | `$OPENHAB_CONF/items/` |
+| `automation/js/wintergarten-weihnachtslicht.js` | `$OPENHAB_CONF/automation/js/` |
+
+## Wintergarten – Weihnachtsbeleuchtung
+
+- `Wintergarten_ChristmasMode`: Master-Schalter für die Automatik
+- `Wintergarten_ChristmasLights`: zu schaltendes Licht-Item (direkt verlinken oder als Proxy nutzen)
+- aktiv vom **1. Advent** bis **einschließlich 06.01.**
+- **AUS** zu `Astro_Sun_Rise_Start`
+- **EIN** zu `Astro_Sun_Set_Start`
+- optional zusätzlich früher **EIN** über Sensor-Item `Vielelicht` (im Skript konfigurierbar)
+
+Die Regel erwartet vorhandene Astro-DateTime-Items `Astro_Sun_Rise_Start` und
+`Astro_Sun_Set_Start`. Falls deine Astro-Items anders heißen, nur die Konstanten
+oben in `automation/js/wintergarten-weihnachtslicht.js` anpassen.
+
 Konfiguration für Arm/Disarm und Auto-Arm des Powunity Bike-Trackers (Device `8710019504`).
 
 ## Kurz-Setup (Deutsch)

@@ -1,0 +1,11 @@
+// Wintergarten – Weihnachtsbeleuchtung (OpenHAB 3/4)
+// Ablage: $OPENHAB_CONF/items/wintergarten.items
+//
+// Hinweis:
+// - Wintergarten_ChristmasLights ist das zu schaltende Licht-Item.
+//   Es kann direkt in der UI mit einem Kanal verknüpft oder als Proxy genutzt werden.
+
+Group gWintergarten "Wintergarten"
+
+Switch Wintergarten_ChristmasMode "Weihnachtsbeleuchtung Automatik" <christmas_tree> (gWintergarten)
+Switch Wintergarten_ChristmasLights "Weihnachtsbeleuchtung" <light> (gWintergarten)
