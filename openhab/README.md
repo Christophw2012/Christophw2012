@@ -2,6 +2,8 @@
 
 Konfiguration für Arm/Disarm und Auto-Arm des Powunity Bike-Trackers (Device `8710019504`).
 
+Zusätzlich: `automation/js/heizungskeller_schalter.js` — stündlicher 20‑s‑Puls am Kellerstecker, wenn WW-Tagbetrieb aktiv ist und der Heizkreis-Vorlauf (`Buderushc1_actualSupplyTemperature`, Channel `km200:heatingCircuit:…:hc1:actualSupplyTemperature`) mindestens 25 °C hat. Live-Datei typisch unter `$OPENHAB_CONF/automation/js/`.
+
 ## Kurz-Setup (Deutsch)
 
 ### 1. Dateien ablegen
